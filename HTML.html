@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AIoT Sensor Simulator</title>
+</head>
+<body>
+    <h1>Sensor Data Generator (Every 2s)</h1>
+    <div id="log"></div>
+
+    <script>
+        async function sendData() {
+            const sensorData = {
+                temperature: (Math.random() * (35 - 20) + 20).toFixed(2),
+                humidity: (Math.random() * (80 - 40) + 40).toFixed(2)
+            };
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/update_sensor', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(sensorData)
+                });
+                
+                document.getElementById('log').innerHTML += 
+                    `<p>Sent: Temp ${sensorData.temperature}°C, Hum ${sensorData.humidity}%</p>`;
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        setInterval(sendData, 2000); // 每 2 秒執行一次
+    </script>
+</body>
+</html>
